@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Block Blast Mini</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    #score {
+        margin-bottom: 15px;
+        font-size: 22px;
+    }
+
+    #grid {
+        display: grid;
+        grid-template-columns: repeat(6, 60px);
+        grid-gap: 8px;
+    }
+
+    .block {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.1s;
+    }
+
+    .block:hover {
+        transform: scale(1.05);
+    }
+
+    #love {
+        margin-top: 20px;
+        font-size: 24px;
+        color: #ff69b4;
+        text-align: center;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div id="score">Wynik: 0</div>
+
+<div id="grid"></div>
+
+<div id="love">
+    kocham cię dla najcudowniejszej myszki mani anioła w ludzkiej skórze o pięknych oczach
+</div>
+
+<script>
+    const grid = document.getElementById("grid");
+    const scoreDisplay = document.getElementById("score");
+    const loveText = document.getElementById("love");
+
+    let score = 0;
+
+    function createBlock() {
+        const block = document.createElement("div");
+        block.classList.add("block");
+
+        block.addEventListener("click", () => {
+            score += 50;
+            scoreDisplay.textContent = "Wynik: " + score;
+            block.remove();
+            createBlock();
+
+            if (score >= 1000) {
+                loveText.style.display = "block";
+            }
+        });
+
+        grid.appendChild(block);
+    }
+
+    // start gry
+    for (let i = 0; i < 18; i++) {
+        createBlock();
+    }
+</script>
+
+</body>
+</html>
